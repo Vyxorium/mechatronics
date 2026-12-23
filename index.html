@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mechatronics | Precision Engineering & Industrial Solutions</title>
+  <meta name="description" content="Mechatronics delivers precision fabrication, industrial maintenance, and engineered mechanical solutions built for performance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Palette: Combination #312 (Helvetia Blue, Yellow Orange, Artemesia Green, Burnt Sienna) */
+    :root {
+      --blue: #005b8d;
+      --blue-dark: #00446d;
+      --orange: #f99d1b;
+      --sienna: #ae5224;
+      --steel: #709390;
+      --ink: #1f2a2e;
+      --ink-soft: #3d4a50;
+      --paper: #f7f6f2;
+      --white: #ffffff;
+      --line: rgba(31, 42, 46, 0.12);
+      --radius: 4px;
+      --shadow: 0 12px 30px rgba(31, 42, 46, 0.10);
+      --max: 1200px;
+      --transition: 220ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(100% - 48px, var(--max)); margin-inline: auto; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sienna);
+      margin-bottom: 14px;
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 3px; background: var(--orange); flex: 0 0 auto; }
+    .section-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: end; margin-bottom: 48px; }
+    .section-head p { margin: 0; color: var(--ink-soft); font-size: 1.05rem; max-width: 58ch; justify-self: end; }
+    h1, h2, h3, h4 { font-family: "Barlow Condensed", sans-serif; line-height: 0.95; margin: 0; text-transform: uppercase; letter-spacing: 0.01em; }
+    h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 0.98; max-width: 10ch; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px;
+      font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1rem;
+      letter-spacing: 0.08em; text-transform: uppercase; border: 2px solid transparent; cursor: pointer;
+      transition: transform var(--transition), background var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--orange); color: #2a1a00; box-shadow: 0 8px 20px rgba(249, 157, 27, 0.28); }
+    .btn-primary:hover { background: #ffad33; }
+    .btn-outline { border-color: rgba(255,255,255,0.7); color: var(--white); background: transparent; }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+    .btn-dark { background: var(--blue); color: var(--white); }
+    .btn-dark:hover { background: var(--blue-dark); }
+
+    .site-header {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      background: rgba(247, 246, 242, 0.94); backdrop-filter: saturate(120%) blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 1.7rem;
+      letter-spacing: 0.04em; text-transform: uppercase; color: var(--blue); line-height: 1;
+    }
+    .brand-mark {
+      width: 38px; height: 38px; position: relative; flex: 0 0 auto;
+      background: linear-gradient(135deg, var(--orange) 0 50%, transparent 50%),
+                  linear-gradient(315deg, var(--sienna) 0 50%, transparent 50%), var(--blue);
+    }
+    .brand-mark::after { content: ""; position: absolute; inset: 9px; border: 2px solid rgba(255,255,255,0.75); }
+    .nav-links {
+      display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0;
+      font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 0.98rem;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink);
+    }
+    .nav-links a { position: relative; padding: 6px 0; }
+    .nav-links a:not(.btn)::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--orange);
+      transform: scaleX(0); transform-origin: left; transition: transform var(--transition);
+    }
+    .nav-links a:not(.btn):hover::after { transform: scaleX(1); }
+    .nav-cta { padding: 12px 20px; }
+    .menu-toggle {
+      display: none; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--blue);
+      font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    .hero {
+      position: relative; padding-top: 78px; background: var(--blue); color: var(--white);
+      min-height: 92vh; display: flex; align-items: stretch; overflow: hidden;
+    }
+    .hero-grid { width: min(100%, 1680px); margin-inline: auto; display: grid; grid-template-columns: 1.05fr 0.95fr; min-height: calc(92vh - 78px); }
+    .hero-content {
+      position: relative; z-index: 2; padding: 72px clamp(24px, 5vw, 90px) 64px max(24px, calc((100vw - var(--max)) / 2 + 24px));
+      display: flex; flex-direction: column; justify-content: center;
+      background: linear-gradient(90deg, rgba(0,70,109,0.25) 1px, transparent 1px),
+                  linear-gradient(rgba(0,70,109,0.25) 1px, transparent 1px),
+                  linear-gradient(135deg, var(--blue) 0%, #004a78 100%);
+      background-size: 44px 44px, 44px 44px, auto;
+    }
+    .hero-content .eyebrow { color: #ffd38a; }
+    .hero h1 { font-size: clamp(3rem, 7.2vw, 5.8rem); line-height: 0.9; max-width: 9ch; margin-bottom: 24px; }
+    .hero h1 .accent { color: var(--orange); }
+    .hero-lead { font-size: 1.12rem; line-height: 1.75; max-width: 52ch; color: rgba(255,255,255,0.88); margin: 0 0 34px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 40px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 28px 40px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.2); max-width: 560px; }
+    .meta-item { min-width: 120px; }
+    .meta-value { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 2rem; font-weight: 700; line-height: 1; color: var(--orange); margin-bottom: 6px; }
+    .meta-label { font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.72); }
+    .hero-visual { position: relative; min-height: 420px; background: #3a3a3a; }
+    .hero-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.1) brightness(0.72); }
+    .hero-visual::before {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(135deg, rgba(0,91,141,0.55) 0%, rgba(31,42,46,0.25) 60%),
+                  linear-gradient(0deg, rgba(174,82,36,0.25), rgba(174,82,36,0.0) 40%);
+    }
+    .hero-visual::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 140px; background: var(--paper);
+      clip-path: polygon(0 0, 100% 0, 0 100%); z-index: 2;
+    }
+    .hero-badge {
+      position: absolute; left: 40px; bottom: 40px; z-index: 3; background: var(--orange); color: #2a1a00;
+      padding: 22px 24px 20px; min-width: 220px; box-shadow: 0 14px 30px rgba(0,0,0,0.2);
+    }
+    .hero-badge .badge-label { display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; }
+    .hero-badge .badge-value { display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 2rem; line-height: 1; text-transform: uppercase; }
+
+    .trust-bar { background: #eceae5; border-bottom: 1px solid var(--line); padding: 22px 0; }
+    .trust-inner { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+    .trust-label { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+    .trust-list { display: flex; flex-wrap: wrap; gap: 10px 28px; list-style: none; margin: 0; padding: 0; color: #5c676c; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .trust-list li { display: inline-flex; align-items: center; gap: 10px; }
+    .trust-list li::before { content: ""; width: 6px; height: 6px; background: var(--sienna); transform: rotate(45deg); flex: 0 0 auto; }
+
+    .services { padding: 96px 0; background: var(--paper); position: relative; }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .service-card {
+      background: var(--white); border: 1px solid var(--line); padding: 32px 28px; position: relative;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); min-height: 100%;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: rgba(0,91,141,0.2); }
+    .service-card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--steel); transition: background var(--transition); }
+    .service-card:hover::before { background: var(--orange); }
+    .service-icon { width: 52px; height: 52px; margin-bottom: 22px; color: var(--blue); }
+    .service-icon svg { width: 100%; height: 100%; display: block; }
+    .service-card h3 { font-size: 1.7rem; line-height: 1; margin-bottom: 14px; color: var(--ink); max-width: 8ch; }
+    .service-card p { margin: 0 0 20px; color: var(--ink-soft); font-size: 0.96rem; line-height: 1.75; }
+    .card-link { display: inline-flex; align-items: center; gap: 8px; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
+    .card-link span { color: var(--sienna); transition: transform var(--transition); }
+    .service-card:hover .card-link span { transform: translateX(4px); }
+
+    .feature { padding: 0; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .feature-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 620px; }
+    .feature-media { position: relative; min-height: 420px; background: #596a70; }
+    .feature-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.05) brightness(0.8); }
+    .feature-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,91,141,0.18), rgba(31,42,46,0.35)); }
+    .feature-panel { position: absolute; right: 32px; bottom: 32px; z-index: 2; background: var(--blue); color: #fff; padding: 28px 30px; max-width: 320px; border-left: 6px solid var(--orange); }
+    .feature-panel h3 { font-size: 1.8rem; margin-bottom: 10px; line-height: 1; }
+    .feature-panel p { margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.84); line-height: 1.7; text-transform: none; font-family: "DM Sans", sans-serif; }
+    .feature-content { padding: 72px clamp(24px, 5vw, 80px); display: flex; flex-direction: column; justify-content: center; background: radial-gradient(circle at 1px 1px, rgba(112,147,144,0.18) 1px, transparent 1px); background-size: 22px 22px; }
+    .feature-content h2 { max-width: 11ch; margin-bottom: 22px; }
+    .feature-content .lead { margin: 0 0 28px; color: var(--ink-soft); font-size: 1.06rem; line-height: 1.85; max-width: 58ch; }
+    .check-list { list-style: none; padding: 0; margin: 0 0 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+    .check-list li { display: flex; gap: 12px; align-items: flex-start; font-weight: 500; color: var(--ink); }
+    .check { width: 22px; height: 22px; background: rgba(249,157,27,0.18); border: 1px solid rgba(249,157,27,0.5); position: relative; flex: 0 0 auto; margin-top: 2px; }
+    .check::after { content: ""; position: absolute; left: 6px; top: 4px; width: 7px; height: 10px; border: solid var(--sienna); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+    .stats { background: var(--blue); color: #fff; padding: 56px 0; position: relative; overflow: hidden; }
+    .stats::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent, transparent 14px, rgba(255,255,255,0.025) 14px, rgba(255,255,255,0.025) 28px); pointer-events: none; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; position: relative; }
+    .stat { padding: 10px 0; }
+    .stat + .stat { border-left: 1px solid rgba(255,255,255,0.18); padding-left: 32px; }
+    .stat-value { font-family: "Barlow Condensed", sans-serif; font-size: clamp(2.6rem, 4vw, 3.6rem); font-weight: 800; line-height: 0.95; color: var(--orange); display: block; margin-bottom: 10px; }
+    .stat-label { font-family: "Barlow Condensed", sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.82); }
+
+    .process { padding: 96px 0; background: var(--paper); }
+    .process-layout { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: start; }
+    .process-intro h2 { max-width: 9ch; margin-bottom: 20px; }
+    .process-intro p { color: var(--ink-soft); margin: 0 0 28px; max-width: 46ch; line-height: 1.85; }
+    .process-steps { display: grid; gap: 0; border: 1px solid var(--line); background: #fff; }
+    .step { display: grid; grid-template-columns: 84px 1fr; gap: 20px; padding: 28px 28px; border-bottom: 1px solid var(--line); align-items: start; }
+    .step:last-child { border-bottom: 0; }
+    .step-num { font-family: "Barlow Condensed", sans-serif; font-size: 2.4rem; font-weight: 800; line-height: 1; color: var(--steel); }
+    .step:hover .step-num { color: var(--orange); }
+    .step h3 { font-size: 1.4rem; margin-bottom: 8px; line-height: 1.05; }
+    .step p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.75; }
+
+    .contact-cta { padding: 0 0 96px; background: var(--paper); }
+    .cta-box {
+      background: var(--ink); color: #fff; padding: 56px clamp(24px, 5vw, 64px);
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; position: relative; overflow: hidden;
+    }
+    .cta-box::before { content: ""; position: absolute; top: -80px; right: -80px; width: 260px; height: 260px; border: 28px solid rgba(249, 157, 27, 0.16); transform: rotate(15deg); }
+    .cta-box::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: linear-gradient(180deg, var(--orange), var(--sienna)); }
+    .cta-box h2 { max-width: 12ch; margin-bottom: 16px; }
+    .cta-box p { margin: 0; color: rgba(255,255,255,0.78); max-width: 54ch; line-height: 1.8; font-size: 1.03rem; }
+    .cta-actions { justify-self: end; text-align: right; }
+    .cta-actions .btn { margin-bottom: 16px; }
+    .cta-phone { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 1.25rem; font-weight: 600; letter-spacing: 0.04em; color: #dbe4e7; }
+    .cta-phone a { color: var(--orange); }
+
+    .site-footer { background: #182124; color: #d7dedd; padding: 64px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 1.1fr 0.6fr 0.6fr 0.8fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-brand .brand { color: #fff; margin-bottom: 18px; display: inline-flex; }
+    .footer-brand p { margin: 0; color: #aeb9bc; line-height: 1.8; max-width: 34ch; }
+    .footer-col h4 { font-size: 1rem; letter-spacing: 0.12em; color: #fff; margin-bottom: 18px; }
+    .footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .footer-col a, .footer-col li { color: #aeb9bc; font-size: 0.95rem; }
+    .footer-col a:hover { color: var(--orange); }
+    .footer-contact li { line-height: 1.7; }
+    .footer-contact strong { color: #e6ecee; font-weight: 500; }
+    .footer-bottom { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; padding: 22px 0 30px; color: #8f9a9e; font-size: 0.88rem; }
+    .footer-bottom span { color: var(--steel); }
+
+    @media (max-width: 1100px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 960px) {
+      .hero-grid, .feature-grid, .process-layout, .cta-box, .section-head { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 56vw; order: -1; }
+      .hero-visual::after { width: 100px; }
+      .hero-content { padding: 48px 24px 56px; }
+      .section-head p { justify-self: start; }
+      h2 { max-width: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .stat + .stat { border-left: 0; padding-left: 0; }
+      .stat { border-top: 1px solid rgba(255,255,255,0.18); padding-top: 20px; }
+      .cta-actions { justify-self: start; text-align: left; }
+    }
+    @media (max-width: 760px) {
+      .menu-toggle { display: inline-block; }
+      .nav-links {
+        display: none; position: absolute; top: calc(100% + 1px); left: 0; right: 0;
+        background: rgba(247,246,242,0.98); border-bottom: 1px solid var(--line);
+        padding: 20px 24px 28px; flex-direction: column; align-items: flex-start; gap: 16px;
+      }
+      .nav-links.open { display: flex; }
+      .services-grid, .check-list, .footer-grid, .stats-grid { grid-template-columns: 1fr; }
+      .hero h1 { max-width: 100%; font-size: clamp(2.8rem, 14vw, 4.4rem); }
+      .hero-badge { left: 20px; bottom: 20px; }
+      .step { grid-template-columns: 56px 1fr; padding: 24px 20px; }
+      .feature-panel { right: 20px; left: 20px; bottom: 20px; max-width: none; }
+      .cta-box { padding: 40px 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Mechatronics home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Mechatronics</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact" class="btn btn-primary nav-cta">Get a Quote</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Precision. Power. Performance.</p>
+          <h1>Built To <span class="accent">Keep Industry</span> Moving.</h1>
+          <p class="hero-lead">
+            Mechatronics delivers precision fabrication, industrial maintenance, and engineered mechanical
+            solutions that keep your operations running stronger, safer, and longer.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Request a Quote</a>
+            <a class="btn btn-outline" href="#services">Explore Services</a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-value">25+</span>
+              <span class="meta-label">Years of expertise</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-value">500+</span>
+              <span class="meta-label">Projects delivered</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-value">24/7</span>
+              <span class="meta-label">Field support</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1400&q=80" alt="Mechanical technician working on industrial machinery" />
+          <div class="hero-badge">
+            <span class="badge-label">Certified Industrial</span>
+            <span class="badge-value">Engineering Team</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-bar" aria-label="Industries served">
+      <div class="container trust-inner">
+        <p class="trust-label">Trusted across industries</p>
+        <ul class="trust-list">
+          <li>Manufacturing</li>
+          <li>Energy</li>
+          <li>Construction</li>
+          <li>Processing Plants</li>
+          <li>Infrastructure</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">What we do</p>
+            <h2 id="services-title">Mechanical Solutions That Perform.</h2>
+          </div>
+          <p>
+            From concept to commissioning, we combine skilled craftsmanship with modern engineering
+            to deliver reliable mechanical systems tailored to demanding industrial environments.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19 12a7 7 0 0 0-.1-1l2.1-1.6-1.8-3.1-2.5 1a7 7 0 0 0-1.7-1l-.4-2.6h-3.6l-.4 2.6a7 7 0 0 0-1.7 1l-2.5-1-1.8 3.1L5.1 11a7 7 0 0 0 0 2l-2.1 1.6 1.8 3.1 2.5-1a7 7 0 0 0 1.7 1l.4 2.6h3.6l.4-2.6a7 7 0 0 0 1.7-1l2.5 1 1.8-3.1L18.9 13a7 7 0 0 0 .1-1Z"></path>
+              </svg>
+            </div>
+            <h3>Precision Fabrication</h3>
+            <p>Custom-built components and assemblies manufactured to exact specifications for durability and fit.</p>
+            <a class="card-link" href="#contact">Learn more <span aria-hidden="true">&rarr;</span></a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+                <path d="M14.5 5.5 18.5 9.5 8 20H4v-4L14.5 5.5Z"></path>
+                <path d="m12.5 7.5 4 4"></path>
+                <path d="M3 21h18"></path>
+              </svg>
+            </div>
+            <h3>Industrial Maintenance</h3>
+            <p>Preventive and corrective maintenance programs that reduce downtime and extend equipment life.</p>
+            <a class="card-link" href="#contact">Learn more <span aria-hidden="true">&rarr;</span></a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+                <path d="M3 20h18"></path>
+                <path d="M6 16V8"></path>
+                <path d="M12 16V4"></path>
+                <path d="M18 16v-6"></path>
+                <path d="M4 8h4"></path>
+                <path d="M10 4h4"></path>
+                <path d="M16 10h4"></path>
+              </svg>
+            </div>
+            <h3>Plant Installation</h3>
+            <p>Safe, efficient installation and commissioning of mechanical systems for new and upgraded facilities.</p>
+            <a class="card-link" href="#contact">Learn more <span aria-hidden="true">&rarr;</span></a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+                <path d="M12 3v4"></path><path d="M12 17v4"></path><path d="M4.2 7.2 7 10"></path>
+                <path d="M17 14l2.8 2.8"></path><path d="M3 12h4"></path><path d="M17 12h4"></path>
+                <path d="M4.2 16.8 7 14"></path><path d="M17 10l2.8-2.8"></path><circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <h3>Emergency Support</h3>
+            <p>Rapid-response mechanical support when critical breakdowns happen, because every hour counts.</p>
+            <a class="card-link" href="#contact">Learn more <span aria-hidden="true">&rarr;</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" id="about" aria-labelledby="about-title">
+      <div class="feature-grid">
+        <div class="feature-media">
+          <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1200&q=80" alt="Industrial machinery in a mechanical workshop" />
+          <div class="feature-panel">
+            <h3>Engineered for the real world.</h3>
+            <p>We build solutions that hold up under pressure, heat, load, and time.</p>
+          </div>
+        </div>
+        <div class="feature-content">
+          <p class="eyebrow">Why Mechatronics</p>
+          <h2 id="about-title">Tough Problems. Solid Engineering.</h2>
+          <p class="lead">
+            For over two decades, Mechatronics has partnered with industrial teams to solve complex mechanical
+            challenges. Our approach is practical, safety-first, and built around performance you can measure.
+          </p>
+          <ul class="check-list">
+            <li><span class="check" aria-hidden="true"></span><span>Certified technicians &amp; welders</span></li>
+            <li><span class="check" aria-hidden="true"></span><span>On-time, on-spec delivery</span></li>
+            <li><span class="check" aria-hidden="true"></span><span>Safety-driven work process</span></li>
+            <li><span class="check" aria-hidden="true"></span><span>Modern tools, proven methods</span></li>
+          </ul>
+          <div>
+            <a class="btn btn-dark" href="#contact">Talk to Our Team</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Key statistics">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat"><span class="stat-value">98%</span><span class="stat-label">Client retention</span></div>
+          <div class="stat"><span class="stat-value">1,200+</span><span class="stat-label">Equipment units serviced</span></div>
+          <div class="stat"><span class="stat-value">45</span><span class="stat-label">Skilled specialists</span></div>
+          <div class="stat"><span class="stat-value">24hr</span><span class="stat-label">Emergency response</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="process-layout">
+          <div class="process-intro">
+            <p class="eyebrow">How we work</p>
+            <h2 id="process-title">A Process Built For Precision.</h2>
+            <p>Every project follows a clear, accountable workflow&mdash;so you get the right solution, delivered safely and without surprises.</p>
+            <a class="btn btn-primary" href="#contact">Start Your Project</a>
+          </div>
+          <div class="process-steps">
+            <div class="step">
+              <div class="step-num">01</div>
+              <div><h3>Assess &amp; Plan</h3><p>We inspect the site, understand your requirements, and define a practical engineering plan.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-num">02</div>
+              <div><h3>Engineer &amp; Build</h3><p>Our team fabricates and prepares solutions with precision, quality checks, and clear communication.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-num">03</div>
+              <div><h3>Install &amp; Support</h3><p>We install, test, and commission the work&mdash;then stand behind it with responsive ongoing support.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-cta" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <p class="eyebrow" style="color:#ffd38a;">Ready when you are</p>
+            <h2 id="contact-title">Let's Build Something Reliable.</h2>
+            <p>Need fabrication, maintenance, or a full mechanical installation? Tell us about your project and the Mechatronics team will get back with a practical, no-nonsense quote.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="mailto:hello@mechatronics.com">Get a Free Quote</a>
+            <span class="cta-phone">Or call us: <a href="tel:+18005551234">+1 (800) 555-1234</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Mechatronics</span>
+          </div>
+          <p>Precision mechanical engineering, fabrication, and industrial support built for performance.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#process">Our Process</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Fabrication</a></li>
+            <li><a href="#services">Maintenance</a></li>
+            <li><a href="#services">Installation</a></li>
+            <li><a href="#services">Emergency Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-contact">
+            <li><strong>Phone:</strong> +1 (800) 555-1234</li>
+            <li><strong>Email:</strong> hello@mechatronics.com</li>
+            <li><strong>Hours:</strong> Mon–Sat, 7:00–18:00</li>
+            <li><strong>Emergency:</strong> 24/7 Support</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Mechatronics. All rights reserved.</p>
+        <p>Palette method: <span>Combination #312</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('menuToggle');
+      const links = document.getElementById('navLinks');
+      if (!toggle || !links) return;
+      toggle.addEventListener('click', function () {
+        const open = links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = open ? 'Close' : 'Menu';
+      });
+      links.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          links.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.textContent = 'Menu';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
